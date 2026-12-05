@@ -90,5 +90,4 @@ commit_parsers = [
 
 protect_breaking_commits = true
 filter_commits = false
-topo_order = true
 sort_commits = 'newest'
