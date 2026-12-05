@@ -26,13 +26,13 @@ jobs:
       # alone (orhun/git-cliff#1643). Drop the pin once that ships rather
       # than bumping it.
       - name: Install git-cliff
-        uses: taiki-e/install-action@25f51f6b1bf4e18876107cece836f4f77ac17c8c # v2.90.7
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: git-cliff@2.13.1
       - name: Update Unreleased section
         run: scripts/update-unreleased.sh
       - name: Format CHANGELOG.md
-        uses: DavidAnson/markdownlint-cli2-action@696eb3f2509270d7b882d2aa68347bc676e7af34 # v25.0.0
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
         with:
           config: .markdownlint.yml
           globs: |
