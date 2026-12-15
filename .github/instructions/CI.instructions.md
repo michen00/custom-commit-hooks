@@ -50,6 +50,17 @@ test:
 
 It runs `michen00/freeze-pr-links` pinned to the full commit SHA of a release tag, with the tag named in a trailing comment, and checks out nothing from the pull request.
 
+### PR catchup (.github/workflows/pr-catchup.yml)
+
+**Purpose**: Merge `main` into each open, same-repository pull request that is behind it and does not conflict
+
+**Triggers:**
+
+- Push to `main`
+- Manual `workflow_dispatch` from `main`; the job skips a dispatch from any other ref
+
+It runs `michen00/pr-catchup` pinned to the full commit SHA of a release tag, with the tag named in a trailing comment. Each merge commit has the subject `chore: merge main into #N` and a `[dependabot skip]` line, so Dependabot can still rebase over it. The action approves the runs that a merge made with GITHUB_TOKEN causes, which GitHub holds for approval, and fails if any run stays held, if no run appears, or if a merge is refused for a reason other than a conflict. A merge that auto-merge completes under GITHUB_TOKEN does not start it, because GitHub creates no workflow run for an event that token caused; `gh workflow run pr-catchup.yml` catches the branches up after one. Setting `vars.APP_CLIENT_ID` and `secrets.APP_PRIVATE_KEY` (the key in both the Actions and the Dependabot secret stores) makes it merge as that App, so GitHub holds none of the runs its merges cause, and makes `bot-automerge.yml` arm auto-merge as the App, so a Dependabot merge starts it. The action's behavior is tested in its own repository.
+
 ### Release Workflows
 
 **Triggers:**
