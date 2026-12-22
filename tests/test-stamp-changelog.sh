@@ -102,7 +102,7 @@ fi
 malformed="$work/malformed.md"
 write_changelog "$malformed"
 if ! err="$("$STAMP" 1.2 "$malformed" 2>&1)" &&
-  printf '%s' "$err" | grep -q 'invalid version'; then
+  grep -q 'invalid version' <<< "$err"; then
   pass "a malformed version is rejected"
 else
   fail "a malformed version is rejected" "expected a non-zero exit and an invalid-version message"
@@ -242,7 +242,7 @@ STUB_BODY="# Changelog
 export STUB_BODY
 before="$(cat "$changelog")"
 if ! err="$("$STAMP" v0.2.0 "$changelog" 2>&1)" &&
-  printf '%s' "$err" | grep -q 'lost a released entry: older still' &&
+  grep -q 'lost a released entry: older still' <<< "$err" &&
   [ "$(cat "$changelog")" = "$before" ]; then
   pass "a released section losing an entry is refused"
 else
@@ -266,7 +266,7 @@ STUB_BODY="# Changelog
 export STUB_BODY
 before="$(cat "$changelog")"
 if ! err="$("$STAMP" v0.2.0 "$changelog" 2>&1)" &&
-  printf '%s' "$err" | grep -q 'section \[0.1.0\] is missing' &&
+  grep -q 'section \[0.1.0\] is missing' <<< "$err" &&
   [ "$(cat "$changelog")" = "$before" ]; then
   pass "a released section swapped for another is refused"
 else
@@ -297,7 +297,7 @@ STUB_BODY="# Changelog
 export STUB_BODY
 before="$(cat "$changelog")"
 if ! err="$("$STAMP" v0.2.0 "$changelog" 2>&1)" &&
-  printf '%s' "$err" | grep -q 'lost a released entry: older' &&
+  grep -q 'lost a released entry: older' <<< "$err" &&
   [ "$(cat "$changelog")" = "$before" ]; then
   pass "an entry swapped inside a released section is refused"
 else
