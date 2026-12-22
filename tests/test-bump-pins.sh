@@ -203,8 +203,8 @@ fi
 # merges, so pinning the pending version fails that PR's own checks with
 # "pathspec 'vX.Y.Z' did not match any file(s) known to git".
 default_targets="$(grep -A 1 'if \[ "\$#" -eq 0 \]' "$BUMP_PINS" | tail -1)"
-if printf '%s' "$default_targets" | grep -q 'README.md' &&
-  ! printf '%s' "$default_targets" | grep -q 'pre-commit-config'; then
+if grep -q 'README.md' <<< "$default_targets" &&
+  ! grep -q 'pre-commit-config' <<< "$default_targets"; then
   pass "default target list is README.md only, excluding the self-pin"
 else
   fail "default target list excludes .pre-commit-config.yaml" "Got: $default_targets"
